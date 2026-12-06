@@ -1,0 +1,19 @@
+{
+  "name": "playwright-conecta-lutas",
+  "version": "1.0.0",
+  "description": "End-to-end and API tests for Conecta Lutas with Playwright and TypeScript",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test --project=e2e",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
