@@ -1,5 +1,9 @@
 # playwright-conecta-lutas
 
+[![Tests](https://github.com/Jeniffersouza/playwright-conecta-lutas/actions/workflows/tests.yml/badge.svg)](https://github.com/Jeniffersouza/playwright-conecta-lutas/actions/workflows/tests.yml)
+![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![BDD](https://img.shields.io/badge/BDD-Gherkin-23D96C?logo=cucumber&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 End-to-end and API tests for [Conecta Lutas](https://conectalutas.netlify.app), a platform for martial arts championships (jiu-jitsu), built with **Playwright**, **TypeScript** and **BDD** ([playwright-bdd](https://github.com/vitalets/playwright-bdd)).
@@ -70,6 +74,12 @@ npm run report       # open the HTML report
 ```
 
 The tests run against the live site by default. To test another environment, set `FRONT_URL` and `API_URL`.
+
+## Continuous integration
+
+[GitHub Actions](.github/workflows/tests.yml) runs all tests on every push and pull request to `main`, and can also be started by hand. The HTML report is saved as an artifact of each run for 14 days.
+
+Each run creates a few test athletes (`@example.com`) in the live database, because the API has no way to delete users.
 
 ## License
 
