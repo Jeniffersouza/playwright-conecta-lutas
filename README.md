@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-End-to-end and API tests for [Conecta Lutas](https://conectalutas.netlify.app), a platform for martial arts championships (jiu-jitsu), built with **Playwright** and **TypeScript**.
+End-to-end and API tests for [Conecta Lutas](https://conectalutas.netlify.app), a platform for martial arts championships (jiu-jitsu), built with **Playwright**, **TypeScript** and **BDD** ([playwright-bdd](https://github.com/vitalets/playwright-bdd)).
 
 > 🚧 Work in progress. This project replaces the team's earlier [Cypress suite](https://github.com/ConectaLutas/Cypress_ConectaLutas).
 
@@ -19,8 +19,32 @@ Source code: [github.com/ConectaLutas](https://github.com/ConectaLutas?tab=repos
 
 | Project | Folder | What it covers |
 | --- | --- | --- |
-| `e2e` | `tests/e2e` | User flows in the browser |
+| `e2e` | `features/e2e` | User flows in the browser, written in Gherkin |
 | `api` | `tests/api` | API endpoints, with no browser |
+
+## Scenarios in Gherkin (BDD)
+
+Browser scenarios are written in Gherkin (`Given` / `When` / `Then`) in `.feature` files. Steps are in English; texts shown on the site stay in Portuguese, in quotes.
+
+```gherkin
+@LOGIN-01
+Scenario: Athlete logs in with valid credentials
+  Given an athlete account exists
+  And I am on the login page
+  When I log in with my email and password
+  Then I am taken to my profile page
+  And I see the user menu
+```
+
+- Each scenario has an ID tag (`@SIGNUP-01`, `@LOGIN-02`...) that matches the scenario list, which traces every scenario to a requirement of the original project.
+- `@bug @fail` marks a known bug: the scenario describes the **correct** behaviour and is expected to fail until the bug is fixed.
+- Every scenario creates its own athlete with an `@example.com` email, so scenarios never depend on each other.
+
+| Feature | Scenarios | Known bugs |
+| --- | --- | --- |
+| [Signup](features/e2e/signup.feature) | 4 | SIGNUP-04: signup without an academy returns 500 |
+| [Login](features/e2e/login.feature) | 4 | LOGIN-02: wrong password shows no message |
+| [Home](features/e2e/home.feature) | 1 | |
 
 **The API sleeps.** It runs on a free plan that sleeps after 15 minutes without traffic. A [global setup](global-setup.ts) wakes it up once before the tests start, so no single test fails because of a slow first request.
 
@@ -31,7 +55,7 @@ Requires [Node.js](https://nodejs.org) 20 or newer.
 ```bash
 npm install
 npx playwright install chromium
-npm test             # all tests
+npm test             # all tests (generates the Gherkin tests first)
 npm run test:e2e     # browser tests only
 npm run test:api     # API tests only
 npm run report       # open the HTML report

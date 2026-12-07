@@ -15,3 +15,6 @@ playwright/.cache/
 # Logs and editor files
 *.log
 .DS_Store
+
+# playwright-bdd generated tests
+.features-gen/

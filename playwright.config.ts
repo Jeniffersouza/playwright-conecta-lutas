@@ -1,10 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-
-export const FRONT_URL = process.env.FRONT_URL ?? 'https://conectalutas.netlify.app';
-export const API_URL = process.env.API_URL ?? 'https://api-conectalutas.onrender.com';
+import { defineBddProject } from 'playwright-bdd';
+import { API_URL, FRONT_URL } from './env';
 
 export default defineConfig({
-  testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -14,6 +12,7 @@ export default defineConfig({
   // The global setup wakes it up once, before any test runs.
   globalSetup: './global-setup.ts',
   timeout: 60_000,
+  expect: { timeout: 10_000 },
 
   use: {
     trace: 'retain-on-failure',
@@ -22,8 +21,12 @@ export default defineConfig({
 
   projects: [
     {
-      name: 'e2e',
-      testDir: './tests/e2e',
+      // Browser scenarios written in Gherkin (features/e2e/*.feature)
+      ...defineBddProject({
+        name: 'e2e',
+        features: 'features/e2e/*.feature',
+        steps: 'features/e2e/steps/*.ts',
+      }),
       use: { ...devices['Desktop Chrome'], baseURL: FRONT_URL },
     },
     {

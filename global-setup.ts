@@ -1,4 +1,4 @@
-import { API_URL } from './playwright.config';
+import { API_URL } from './env';
 
 /**
  * Wakes up the API before the tests run.
