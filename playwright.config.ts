@@ -4,6 +4,8 @@ import { API_URL, FRONT_URL } from './env';
 
 export default defineConfig({
   fullyParallel: true,
+  // The API runs on a small free server: more parallel tests only make it slower.
+  workers: 4,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
@@ -30,8 +32,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], baseURL: FRONT_URL },
     },
     {
-      name: 'api',
-      testDir: './tests/api',
+      // API scenarios written in Gherkin (features/api/*.feature)
+      ...defineBddProject({
+        name: 'api',
+        features: 'features/api/*.feature',
+        steps: 'features/api/steps/*.ts',
+      }),
       use: { baseURL: API_URL, extraHTTPHeaders: { Accept: 'application/json' } },
     },
   ],

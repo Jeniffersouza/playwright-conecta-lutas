@@ -1,6 +1,9 @@
 import { expect, type Page } from '@playwright/test';
-import { API_URL } from '../../../env';
+import { signUpAthlete } from '../../../support/api';
 import { Given, When, Then } from './fixtures';
+
+// Login hashes the password on a small free server, so it can take longer than the default wait.
+const LOGIN_TIMEOUT = 30_000;
 
 async function logIn(page: Page, email: string, password: string) {
   await page.getByLabel('E-mail').fill(email);
@@ -10,31 +13,14 @@ async function logIn(page: Page, email: string, password: string) {
 
 // Creates the account through the API, so login scenarios do not depend on the signup page.
 Given('an athlete account exists', async ({ request, athlete }) => {
-  const esportes: { id: number; nome: string }[] = await (await request.get(`${API_URL}/api/Esporte`)).json();
-  const academias: { id: number; nome: string }[] = await (await request.get(`${API_URL}/api/Academia`)).json();
-  const graduacoes: { id: number; nome: string }[] = await (await request.get(`${API_URL}/api/Graduacao`)).json();
-
-  const response = await request.post(`${API_URL}/api/Atleta/cadastrar-atleta`, {
-    data: {
-      nomeCompleto: athlete.name,
-      email: athlete.email,
-      password: athlete.password,
-      dataNascimento: `${athlete.birthDate}T00:00:00`,
-      cpf: athlete.cpf,
-      sexo: athlete.sex === 'Masculino' ? 1 : 2,
-      graduacaoId: graduacoes.find((g) => g.nome === athlete.belt)!.id,
-      peso: athlete.weightKg,
-      esporteId: esportes.find((e) => e.nome === athlete.sport)!.id,
-      academiaId: academias.find((a) => a.nome === athlete.academy)!.id,
-    },
-  });
+  const response = await signUpAthlete(request, athlete);
   expect(response.status(), await response.text()).toBe(201);
 });
 
 Given('I am logged in', async ({ page, athlete }) => {
   await page.goto('/login');
   await logIn(page, athlete.email, athlete.password);
-  await expect(page.getByRole('button', { name: 'Menu do usuário' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Menu do usuário' })).toBeVisible({ timeout: LOGIN_TIMEOUT });
 });
 
 When('I log in with my email and password', async ({ page, athlete }) => {
@@ -55,7 +41,7 @@ When('I choose {string} in the user menu', async ({ page }, item: string) => {
 });
 
 Then('I am taken to my profile page', async ({ page }) => {
-  await expect(page).toHaveURL(/\/perfil\/\d+$/);
+  await expect(page).toHaveURL(/\/perfil\/\d+$/, { timeout: LOGIN_TIMEOUT });
 });
 
 Then('I see the user menu', async ({ page }) => {

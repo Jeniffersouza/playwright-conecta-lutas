@@ -24,11 +24,11 @@ Source code: [github.com/ConectaLutas](https://github.com/ConectaLutas?tab=repos
 | Project | Folder | What it covers |
 | --- | --- | --- |
 | `e2e` | `features/e2e` | User flows in the browser, written in Gherkin |
-| `api` | `tests/api` | API endpoints, with no browser |
+| `api` | `features/api` | API endpoints, with no browser, written in Gherkin |
 
 ## Scenarios in Gherkin (BDD)
 
-Browser scenarios are written in Gherkin (`Given` / `When` / `Then`) in `.feature` files. Steps are in English; texts shown on the site stay in Portuguese, in quotes.
+All scenarios, browser and API, are written in Gherkin (`Given` / `When` / `Then`) in `.feature` files. Steps are in English; texts shown on the site stay in Portuguese, in quotes.
 
 ```gherkin
 @LOGIN-01
@@ -43,12 +43,19 @@ Scenario: Athlete logs in with valid credentials
 - Each scenario has an ID tag (`@SIGNUP-01`, `@LOGIN-02`...) that matches the scenario list, which traces every scenario to a requirement of the original project.
 - `@bug @fail` marks a known bug: the scenario describes the **correct** behaviour and is expected to fail until the bug is fixed.
 - Every scenario creates its own athlete with an `@example.com` email, so scenarios never depend on each other.
+- A championship created by a test is deleted at the end of the scenario, even when a step fails.
+- Security scenarios never create data: they send an empty body or an id that does not exist. A protected endpoint answers 401 before reading the body.
 
-| Feature | Scenarios | Known bugs |
-| --- | --- | --- |
-| [Signup](features/e2e/signup.feature) | 4 | SIGNUP-04 ([BUG-001](docs/bug-reports/BUG-001-signup-without-academy-fails.md)) |
-| [Login](features/e2e/login.feature) | 4 | LOGIN-02 ([BUG-003](docs/bug-reports/BUG-003-wrong-password-shows-no-message.md)) |
-| [Home](features/e2e/home.feature) | 1 | |
+| Layer | Feature | Tests | Known bugs |
+| --- | --- | --- | --- |
+| E2E | [Signup](features/e2e/signup.feature) | 4 | SIGNUP-04 ([BUG-001](docs/bug-reports/BUG-001-signup-without-academy-fails.md)) |
+| E2E | [Login](features/e2e/login.feature) | 4 | LOGIN-02 ([BUG-003](docs/bug-reports/BUG-003-wrong-password-shows-no-message.md)) |
+| E2E | [Home](features/e2e/home.feature) | 1 | |
+| API | [Login and signup](features/api/auth.feature) | 3 | |
+| API | [Championships](features/api/championship.feature) | 3 | |
+| API | [Access control](features/api/security.feature) | 10 | SEC-01 and SEC-02: write endpoints accept requests without a token (8 tests) |
+
+Scenario Outlines run once per row of their Examples table, so one scenario can be several tests.
 
 ## Bugs found
 
