@@ -53,7 +53,7 @@ Scenario: Athlete logs in with valid credentials
 | E2E | [Home](features/e2e/home.feature) | 1 | |
 | API | [Login and signup](features/api/auth.feature) | 3 | |
 | API | [Championships](features/api/championship.feature) | 3 | |
-| API | [Access control](features/api/security.feature) | 10 | SEC-01 and SEC-02: write endpoints accept requests without a token (8 tests) |
+| API | [Access control](features/api/security.feature) | 10 | SEC-01 and SEC-02 ([BUG-004](docs/bug-reports/BUG-004-write-endpoints-need-no-login.md), 8 tests) |
 
 Scenario Outlines run once per row of their Examples table, so one scenario can be several tests.
 
@@ -68,6 +68,7 @@ The report shows each scenario with its tags. Tests tagged `bug` and `fail` are 
 | [BUG-001](docs/bug-reports/BUG-001-signup-without-academy-fails.md) | Signup without an academy fails, although the form says it is optional | Critical |
 | [BUG-002](docs/bug-reports/BUG-002-failed-signup-leaves-orphan-user.md) | A failed signup leaves a user without an athlete, and the email is lost | Major |
 | [BUG-003](docs/bug-reports/BUG-003-wrong-password-shows-no-message.md) | Login with a wrong password shows no message | Major |
+| [BUG-004](docs/bug-reports/BUG-004-write-endpoints-need-no-login.md) | Anyone can create, edit and delete data through the API without logging in | Critical |
 
 **The API sleeps.** It runs on a free plan that sleeps after 15 minutes without traffic. A [global setup](global-setup.ts) wakes it up once before the tests start, so no single test fails because of a slow first request.
 
