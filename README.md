@@ -57,6 +57,10 @@ Scenario: Athlete logs in with valid credentials
 
 Scenario Outlines run once per row of their Examples table, so one scenario can be several tests.
 
+![Playwright HTML report: 25 of 25 tests passed, with the BDD scenario IDs as tags](docs/images/test-report.png)
+
+The report shows each scenario with its tags. Tests tagged `bug` and `fail` are known bugs: they pass because they fail as expected.
+
 ## Bugs found
 
 | ID | Bug | Severity |
